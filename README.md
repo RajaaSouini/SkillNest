@@ -73,7 +73,7 @@ docker ps
 docker exec -it ma-base mysql -u root -p
 
 ## ERD CODE 
-```mermaid
+```
 Enum niveau_cours {
   debutant
   intermediaire
@@ -116,3 +116,8 @@ Table courses {
 
 Ref: courses.categorie_id > categories.id [delete: restrict, update: cascade]
 ```
+
+### Commandes
+
+Get-Content schema.sql -Encoding UTF8 | docker exec -i skillnest-db mysql -u root -proot123 --default-character-set=utf8mb4
+
