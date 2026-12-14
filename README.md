@@ -121,3 +121,9 @@ Ref: courses.categorie_id > categories.id [delete: restrict, update: cascade]
 
 Get-Content schema.sql -Encoding UTF8 | docker exec -i skillnest-db mysql -u root -proot123 --default-character-set=utf8mb4
 
+
+Get-Content seed.sql -Encoding UTF8 | docker exec -i skillnest-db mysql -u root -proot123 --default-character-set=utf8mb4
+
+
+docker exec -it skillnest-db mysql -u root -p --default-character-set=utf8mb4
+

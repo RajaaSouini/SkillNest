@@ -21,7 +21,7 @@ CREATE Table courses(
     Foreign Key (categorie_id) REFERENCES categories(id) 
     on delete RESTRICT 
     on update CASCADE,
-    prix DECIMAL(10,2) NOT NULL DEFAULT 0 check(prix > 0) COMMENT 'En dh',
+    prix DECIMAL(10,2) NOT NULL DEFAULT 0 check(prix >= 0) COMMENT 'En dh',
     note DECIMAL(2, 1) NULL check(note >= 0 and note <= 5),
     nombre_inscrits INT NOT NULL DEFAULT 0 check(nombre_inscrits >= 0),
     statut ENUM('brouillon' , 'publie') NOT NULL DEFAULT 'brouillon',
