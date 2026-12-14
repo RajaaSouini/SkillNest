@@ -53,6 +53,10 @@ exactement la même version.
 
 docker run -d --name skillnest-db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root123 -e MYSQL_DATABASE=ecole -v ma-base-data:/var/lib/mysql mysql:8.4
 
+
+docker run -d --name skillnest-pma --link ski
+llnest-db:db -p 8080:80 phpmyadmin/phpmyadmin
+
 La commande, expliquée
 docker run -d lancer en arrière-plan--name ma-base-p 3306:3306
 nom du conteneur
@@ -67,3 +71,48 @@ docker ps
 
 ### 7.Entrer dans Mysql et taper du sql 
 docker exec -it ma-base mysql -u root -p
+
+## ERD CODE 
+```mermaid
+Enum niveau_cours {
+  debutant
+  intermediaire
+  avance
+}
+
+Enum langue_liste {
+  fr
+  ar
+  en
+}
+
+Enum statut_cours {
+  brouillon
+  publie
+}
+
+Table categories {
+  id integer [pk, increment]
+  nom varchar(100) [not null, unique]
+  description text [null]
+  date_creation date [not null, default: `(CURRENT_DATE)`]
+}
+
+Table courses {
+  id integer [pk, increment]
+  titre varchar(150) [not null]
+  description varchar(255) [not null]
+  formateur varchar(100) [not null]
+  niveau niveau_cours [not null]
+  langue langue_liste [not null, default: 'fr']
+  duree integer [not null, check: `duree > 0`, note: 'En heures']
+  categorie_id integer [not null]
+  prix decimal(10,2) [not null, default: 0.00, check: `prix >= 0`, note: 'En DH']
+  note decimal(2,1) [null, check: `note >= 0 AND note <= 5`]
+  nombre_inscrits integer [not null, default: 0, check: `nombre_inscrits >= 0`]
+  statut statut_cours [not null, default: 'brouillon']
+  date_publication date [null]
+}
+
+Ref: courses.categorie_id > categories.id [delete: restrict, update: cascade]
+```
