@@ -169,3 +169,9 @@ Get-Content seed.sql -Encoding UTF8 | docker exec -i skillnest-db mysql -u root 
 
 docker exec -it skillnest-db mysql -u root -p --default-character-set=utf8mb4
 
+## using describe and show 
+![alt text](/images/img6.png)
+![alt text](/images/img7.png)
+![alt text](/images/img8.png)
+![alt text](/images/img9.png)
+

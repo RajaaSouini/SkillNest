@@ -37,3 +37,9 @@ insert into courses(titre, description, formateur, niveau, langue, duree, catego
 --Tester supprimer restrict et update cascade
 --DELETE from categories where id = 6 ;
 --update categories set id = 10 where id = 6 ;
+
+--Describe courses ;
+--Describe courses prix ; 
+--show tables;
+--show create table courses;
+--show columns from courses;
