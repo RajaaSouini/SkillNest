@@ -40,6 +40,46 @@ Avantage
 Rien à installer pour MySQL : une seule commande le crée, une autre le supprime. Et tout le monde a
 exactement la même version.
 
+
+• CHAR(n) — Longueur fixe : réserve toujours exactement n caractères 
+• VARCHAR(n) — Longueur variable bornée : ne stocke que les caractères saisis 
+• TEXT — Texte long / sans limite fixe : conçu pour de grands blocs de texte (descriptions longues, articles, commentaires).
+
+En SQL, une contrainte (constraint) est une règle appliquée à une ou plusieurs colonnes d'une table pour garantir la fiabilité, la cohérence et l'intégrité des données. Si une requête (INSERT, UPDATE, DELETE) enfreint cette règle, la base de données bloque l'opération et renvoie une erreur.
+
+Les principales contraintes SQL
+
+• NOT NULL : interdit les valeurs vides (NULL) dans une colonne.
+• UNIQUE : empêche les doublons dans une colonne ou un groupe de colonnes.
+• PRIMARY KEY : identifie chaque ligne de façon unique ; elle combine automatiquement NOT NULL et UNIQUE (une seule par table).
+• FOREIGN KEY : relie une colonne à la clé primaire d'une autre table pour garder l'intégrité référentielle (avec des comportements comme ON DELETE ou ON UPDATE).
+• CHECK : impose une condition logique que les données doivent respecter (par exemple, un prix ou une durée supérieur à 0).
+• DEFAULT : fixe une valeur par défaut quand aucune valeur n'est fournie lors de l'insertion.
+
+
+• COUNT() : compte le nombre de lignes. COUNT(*) compte toutes les lignes (y compris NULL), tandis que COUNT(colonne) ignore les NULL.
+• SUM() : additionne les valeurs d'une colonne numérique (ignore les NULL).
+• AVG() : calcule la moyenne d'une colonne numérique (ignore les NULL).
+• MIN() : retourne la plus petite valeur (nombres, dates ou chaînes) et ignore les NULL.
+• MAX() : retourne la plus grande valeur et ignore les NULL.
+
+Les commandes :
+DDL : create , alter , drop
+DML : Insert , update , delete
+DQL : Select , where , order by , group by 
+DCL : Permissions(privileges)
+CRUD : create , read , update , delete
+
+-- Supprime uniquement les cours en brouillon
+DELETE FROM courses WHERE statut = 'brouillon';
+
+-- Vide toute la table courses et remet l'ID à 1 (la table existe toujours)
+TRUNCATE TABLE courses;
+
+-- Supprime complètement la table courses de la base de données
+DROP TABLE courses;
+
+
 ### 1.Vérification de la virtualisation :
 ![alt text](/images/image.png)
 
@@ -116,6 +156,8 @@ Table courses {
 
 Ref: courses.categorie_id > categories.id [delete: restrict, update: cascade]
 ```
+
+![alt text](images/img.png)
 
 ### Commandes
 

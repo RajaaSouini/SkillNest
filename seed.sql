@@ -33,3 +33,7 @@ insert into courses(titre, description, formateur, niveau, langue, duree, catego
 ('Langage C','Apprendre langage C', 'Achraf chaoub', 'avance', 'ar',120 , 6 , 300 , 4 , 10 , 'publie', '2026-11-03'),
 ('C++', 'Apprendre C++ pas par pas' ,'Soufiane Boushaba', 'intermediaire', 'en', 60 , 6 , 300 , 5 , 8 , 'publie', '2026-11-25'),
 ('C#', 'Apprendre C# pas par pas','Soufiane Boushaba', 'debutant', 'ar', 60 , 6 , 199 , 5 , 10 , 'brouillon', NULL);
+
+--Tester supprimer restrict et update cascade
+--DELETE from categories where id = 6 ;
+--update categories set id = 10 where id = 6 ;
