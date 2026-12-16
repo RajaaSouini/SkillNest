@@ -201,3 +201,32 @@ Les jointures
 ![alt text](/images/exclusif.png)
 ![alt text](/images/fullExclusif.png)
 ![alt text](/images/cross.png)
+
+
+
+1. Les jointures internes (classiques)
+• INNER JOIN 
+
+2. Les jointures externes (OUTER JOIN)
+
+Elles conservent toutes les lignes d'au moins une table, même sans correspondance :
+• LEFT (OUTER) JOIN 
+• RIGHT (OUTER) JOIN 
+• FULL (OUTER) JOIN
+
+3. Les jointures spéciales (moins courantes)
+
+• CROSS JOIN 
+• SELF JOIN
+
+![alt text](/images/img11.png)
+![alt text](/images/img12.png)
+![alt text](/images/img13.png)
+![alt text](/images/img14.png)
+![alt text](/images/img15.png)
+![alt text](/images/img16.png)
+![alt text](/images/img16.png)
+![alt text](/images/img17.png)
+![alt text](/images/img18.png)
+![alt text](/images/img19.png)
+![alt text](/images/img20.png)
