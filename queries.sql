@@ -123,6 +123,12 @@ from apprenants a
 INNER JOIN inscription i on a.id_apprenant = i.id_appr
 group by a.nom_complet ;
 
+
+SELECT a.nom_complet, COUNT(i.id_cours) AS nb_inscriptions
+FROM apprenants a
+LEFT JOIN inscription i ON a.id_apprenant = i.id_appr
+GROUP BY a.id_apprenant, a.nom_complet;
+
 -- ceux qui ont les 5 nombreux inscriptions 
 SELECT a.nom_complet , COUNT(i.id_cours) as nbr_inscr
 FROM apprenants a 
@@ -143,3 +149,8 @@ SELECT a.nom_complet , max(i.date_inscription) as derrniere_inscription
 FROM apprenants a 
 INNER JOIN inscription i on a.id_apprenant = i.id_appr
 GROUP BY a.nom_complet ;
+
+SELECT a.nom_complet, MAX(i.date_inscription) AS derniere_inscription
+FROM apprenants a
+LEFT JOIN inscription i ON a.id_apprenant = i.id_appr
+GROUP BY a.id_apprenant, a.nom_complet;
