@@ -177,4 +177,56 @@ docker exec -it skillnest-db mysql -u root -p --default-character-set=utf8mb4
 ![alt text](/images/img6.png)
 ![alt text](/images/img7.png)
 ![alt text](/images/img8.png)
-![alt text](/images/img9.png)               
+![alt text](/images/img9.png)    
+
+## Bonus (Création d'une autre table apprenants)
+
+Diagramme ERD 
+![alt text](/images/bon.png)
+
+Les jointures 
+
+• INNER JOIN : seulement les correspondances.
+• LEFT JOIN : tout à gauche + correspondances à droite.
+• RIGHT JOIN : tout à droite + correspondances à gauche.
+• FULL JOIN : tout des deux côtés.
+• CROSS JOIN : toutes les combinaisons.
+• SELF JOIN : la table avec elle-même.
+
+![alt text](/images/toutes_les_jointures_sql_avec_code.png)
+![alt text](/images/inner.png)
+![alt text](/images/left.png)
+![alt text](/images/right.png)
+![alt text](/images/union.png)
+![alt text](/images/exclusif.png)
+![alt text](/images/fullExclusif.png)
+![alt text](/images/cross.png)
+
+
+
+1. Les jointures internes (classiques)
+• INNER JOIN 
+
+2. Les jointures externes (OUTER JOIN)
+
+Elles conservent toutes les lignes d'au moins une table, même sans correspondance :
+• LEFT (OUTER) JOIN 
+• RIGHT (OUTER) JOIN 
+• FULL (OUTER) JOIN
+
+3. Les jointures spéciales (moins courantes)
+
+• CROSS JOIN 
+• SELF JOIN
+
+![alt text](/images/img11.png)
+![alt text](/images/img12.png)
+![alt text](/images/img13.png)
+![alt text](/images/img14.png)
+![alt text](/images/img15.png)
+![alt text](/images/img16.png)
+![alt text](/images/img16.png)
+![alt text](/images/img17.png)
+![alt text](/images/img18.png)
+![alt text](/images/img19.png)
+![alt text](/images/img20.png)

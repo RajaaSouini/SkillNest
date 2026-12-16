@@ -47,3 +47,110 @@ where statut = 'publie' GROUP BY formateur  ;
 
 SELECT formateur , COUNT(*) as nombre_cours from courses
 where statut = 'publie' GROUP BY formateur   HAVING COUNT(*) >= 3;
+
+--Intersection
+SELECT * from apprenants 
+INNER join inscription on apprenants.id_apprenant = inscription.id_appr ;
+
+--left join 
+SELECT * from apprenants 
+LEFT JOIN inscription on apprenants.id_apprenant = inscription.id_appr;
+
+--right join 
+SELECT * from apprenants 
+RIGHT join inscription on apprenants.id_apprenant = inscription.id_appr;
+
+--full outer join (union)
+
+SELECT * from apprenants
+RIGHT JOIN inscription ON apprenants.id_apprenant = inscription.id_appr
+UNION
+SELECT * from apprenants
+LEFT JOIN inscription ON apprenants.id_apprenant = inscription.id_appr;
+
+-- left exclusif a sans b
+
+SELECT * FROM apprenants 
+left JOIN inscription on apprenants.id_apprenant = inscription.id_appr 
+where inscription.id_appr is null ;
+
+-- right exclusif b sans a
+
+SELECT * FROM apprenants
+RIGHT JOIN inscription on apprenants.id_apprenant = inscription.id_appr
+WHERE apprenants.id_apprenant is null;
+
+-- full exclusif 
+
+SELECT * FROM apprenants
+LEFT JOIN inscription ON apprenants.id_apprenant = inscription.id_appr
+WHERE inscription.id_appr IS NULL
+UNION
+SELECT * FROM apprenants
+RIGHT JOIN inscription ON apprenants.id_apprenant = inscription.id_appr
+WHERE apprenants.id_apprenant IS NULL;
+
+--cross join 
+SELECT * FROM apprenants CROSS JOIN inscription;
+
+-- chercher les cours de Nada
+SELECT * from apprenants 
+INNER JOIN inscription on apprenants.id_apprenant = inscription.id_appr
+where apprenants.nom_complet = "Nada Ouazzani"; 
+
+-- les inscrits au cour 2 
+
+SELECT nom_complet from apprenants
+INNER JOIN inscription on apprenants.id_apprenant = inscription.id_appr
+where inscription.id_cours = 2 ;
+
+-- les inscriptions depuis 1 er septembre 2026 
+
+SELECT nom_complet from apprenants 
+INNER JOIN inscription on apprenants.id_apprenant = inscription.id_appr
+where inscription.date_inscription >= '2026-09-01';
+
+-- les apprenants sans age rensigné 
+
+SELECT nom_complet , age from apprenants
+INNER join inscription on apprenants.id_apprenant = inscription.id_appr
+where age is null ;
+
+-- le nombre d inscription de chaque apprenant 
+
+SELECT a.nom_complet , COUNT(i.id_cours) as nbr_inscriptions 
+from apprenants a 
+INNER JOIN inscription i on a.id_apprenant = i.id_appr
+group by a.nom_complet ;
+
+
+SELECT a.nom_complet, COUNT(i.id_cours) AS nb_inscriptions
+FROM apprenants a
+LEFT JOIN inscription i ON a.id_apprenant = i.id_appr
+GROUP BY a.id_apprenant, a.nom_complet;
+
+-- ceux qui ont les 5 nombreux inscriptions 
+SELECT a.nom_complet , COUNT(i.id_cours) as nbr_inscr
+FROM apprenants a 
+INNER JOIN inscription i on a.id_apprenant = i.id_appr
+GROUP BY a.nom_complet 
+ORDER BY nbr_inscr DESC LIMIT 5 ;
+
+-- au moins 3 inscriptions 
+
+SELECT a.nom_complet , COUNT(i.id_cours) as nbr_inscr
+FROM apprenants a 
+INNER JOIN inscription i on a.id_apprenant = i.id_appr
+GROUP BY a.nom_complet HAVING nbr_inscr >= 3 ;
+
+-- la derniere inscription de chaque apprenant 
+
+SELECT a.nom_complet , max(i.date_inscription) as derrniere_inscription
+FROM apprenants a 
+INNER JOIN inscription i on a.id_apprenant = i.id_appr
+GROUP BY a.nom_complet ;
+
+SELECT a.nom_complet, MAX(i.date_inscription) AS derniere_inscription
+FROM apprenants a
+LEFT JOIN inscription i ON a.id_apprenant = i.id_appr
+GROUP BY a.id_apprenant, a.nom_complet;
