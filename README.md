@@ -183,3 +183,6 @@ docker exec -it skillnest-db mysql -u root -p --default-character-set=utf8mb4
 
 Diagramme ERD 
 ![alt text](/images/bon.png)
+
+Les jointures 
+![alt text](/images/toutes_les_jointures_sql_avec_code.png)
