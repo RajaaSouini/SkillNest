@@ -230,3 +230,13 @@ Elles conservent toutes les lignes d'au moins une table, même sans correspondan
 ![alt text](/images/img18.png)
 ![alt text](/images/img19.png)
 ![alt text](/images/img20.png)
+
+commandes php 
+docker run -d --name test-php -p 8000:80 -v "${PWD}/src:/var/www/html" php:8.4-apache
+
+install mysqli 
+une extension PHP qui sert de pont entre ton code PHP et une base de données MySQL
+docker exec test-php docker-php-ext-install mysqli
+
+redemarrer php 
+docker restart test-php
