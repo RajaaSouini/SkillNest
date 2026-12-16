@@ -177,4 +177,9 @@ docker exec -it skillnest-db mysql -u root -p --default-character-set=utf8mb4
 ![alt text](/images/img6.png)
 ![alt text](/images/img7.png)
 ![alt text](/images/img8.png)
-![alt text](/images/img9.png)               
+![alt text](/images/img9.png)    
+
+## Bonus (Création d'une autre table apprenants)
+
+Diagramme ERD 
+![alt text](/images/bon.png)
