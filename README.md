@@ -1,0 +1,232 @@
+# Projet SkillNest
+## Contexte du projet 
+
+SkillNest souhaite lancer sa plateforme de cours en ligne, gratuits ou payants (Développement Web, Data, Design, Marketing, Langues…). 
+
+Le Product Owner veut d'abord une base de données fiable pour ranger le catalogue : chaque cours appartient à une seule catégorie, et une catégorie regroupe plusieurs cours. Votre mission est de créer cette base dans un conteneur MySQL lancé avec Docker, de la remplir, puis d'écrire les requêtes SQL dont l'équipe a besoin. 
+
+Que du Commande Line. 
+
+## Workflow et Git/GitHub 
+
+main : version finale à rendre 
+
+develop : regroupes les branches terminés
+
+feature/schema : Docker Readme.md et schema.sql
+
+feature/data seed.sql , crud.sql
+
+feature/queries : queries.sql (consultation et statistiques)
+
+## Les acquis :
+
+Image : Le modèle de
+MySQL, téléchargé
+une seule fois 8.4 
+
+Conteneur : MySQL qui tourne,
+créé à partir de
+l’image.(ma-base)
+
+Port : La porte entre votre
+PC et le conteneur.
+
+Volume : Le dossier où MySQL
+garde vos tables et
+vos lignes.
+
+Avantage
+Rien à installer pour MySQL : une seule commande le crée, une autre le supprime. Et tout le monde a
+exactement la même version.
+
+
+• CHAR(n) — Longueur fixe : réserve toujours exactement n caractères 
+• VARCHAR(n) — Longueur variable bornée : ne stocke que les caractères saisis 
+• TEXT — Texte long / sans limite fixe : conçu pour de grands blocs de texte (descriptions longues, articles, commentaires).
+
+En SQL, une contrainte (constraint) est une règle appliquée à une ou plusieurs colonnes d'une table pour garantir la fiabilité, la cohérence et l'intégrité des données. Si une requête (INSERT, UPDATE, DELETE) enfreint cette règle, la base de données bloque l'opération et renvoie une erreur.
+
+Les principales contraintes SQL
+
+• NOT NULL : interdit les valeurs vides (NULL) dans une colonne.
+• UNIQUE : empêche les doublons dans une colonne ou un groupe de colonnes.
+• PRIMARY KEY : identifie chaque ligne de façon unique ; elle combine automatiquement NOT NULL et UNIQUE (une seule par table).
+• FOREIGN KEY : relie une colonne à la clé primaire d'une autre table pour garder l'intégrité référentielle (avec des comportements comme ON DELETE ou ON UPDATE).
+• CHECK : impose une condition logique que les données doivent respecter (par exemple, un prix ou une durée supérieur à 0).
+• DEFAULT : fixe une valeur par défaut quand aucune valeur n'est fournie lors de l'insertion.
+
+
+• COUNT() : compte le nombre de lignes. COUNT(*) compte toutes les lignes (y compris NULL), tandis que COUNT(colonne) ignore les NULL.
+• SUM() : additionne les valeurs d'une colonne numérique (ignore les NULL).
+• AVG() : calcule la moyenne d'une colonne numérique (ignore les NULL).
+• MIN() : retourne la plus petite valeur (nombres, dates ou chaînes) et ignore les NULL.
+• MAX() : retourne la plus grande valeur et ignore les NULL.
+
+Les commandes :
+DDL : create , alter , drop
+DML : Insert , update , delete
+DQL : Select , where , order by , group by 
+DCL : Permissions(privileges)
+CRUD : create , read , update , delete
+
+-- Supprime uniquement les cours en brouillon
+DELETE FROM courses WHERE statut = 'brouillon';
+
+-- Vide toute la table courses et remet l'ID à 1 (la table existe toujours)
+TRUNCATE TABLE courses;
+
+-- Supprime complètement la table courses de la base de données
+DROP TABLE courses;
+
+
+### 1.Vérification de la virtualisation :
+![alt text](/images/image.png)
+
+### 2.Installer WSL
+![alt text](/images/image2.png)
+
+### 3.4 Installer et lancer Docker desktop 
+![alt text](/images/image3.png)
+
+### 5-6.Création de mon conteneur Mysql et verifier que le conteneur tourne
+
+docker run -d --name skillnest-db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root123 -e MYSQL_DATABASE=ecole -v ma-base-data:/var/lib/mysql mysql:8.4
+
+
+docker run -d --name skillnest-pma --link ski
+llnest-db:db -p 8080:80 phpmyadmin/phpmyadmin
+
+La commande, expliquée
+docker run -d lancer en arrière-plan--name ma-base-p 3306:3306
+nom du conteneur
+port PC : port MySQL-e MYSQL_ROOT_PASSWORD=root123-e MYSQL_DATABASE=ecole
+mot de passe de root
+base créée au démarrage-v ma-base-data:/var/lib/mysql
+mysql:8.4
+où garder les données
+l’image à utiliser
+
+docker ps
+
+### 7.Entrer dans Mysql et taper du sql 
+docker exec -it ma-base mysql -u root -p
+
+## ERD CODE 
+```
+Enum niveau_cours {
+  debutant
+  intermediaire
+  avance
+}
+
+Enum langue_liste {
+  fr
+  ar
+  en
+}
+
+Enum statut_cours {
+  brouillon
+  publie
+}
+
+Table categories {
+  id integer [pk, increment]
+  nom varchar(100) [not null, unique]
+  description text [null]
+  date_creation date [not null, default: `(CURRENT_DATE)`]
+}
+
+Table courses {
+  id integer [pk, increment]
+  titre varchar(150) [not null]
+  description varchar(255) [not null]
+  formateur varchar(100) [not null]
+  niveau niveau_cours [not null]
+  langue langue_liste [not null, default: 'fr']
+  duree integer [not null, check: `duree > 0`, note: 'En heures']
+  categorie_id integer [not null]
+  prix decimal(10,2) [not null, default: 0.00, check: `prix >= 0`, note: 'En DH']
+  note decimal(2,1) [null, check: `note >= 0 AND note <= 5`]
+  nombre_inscrits integer [not null, default: 0, check: `nombre_inscrits >= 0`]
+  statut statut_cours [not null, default: 'brouillon']
+  date_publication date [null]
+}
+
+Ref: courses.categorie_id > categories.id [delete: restrict, update: cascade]
+```
+
+![alt text](images/img.png)
+
+### Commandes
+
+Get-Content schema.sql -Encoding UTF8 | docker exec -i skillnest-db mysql -u root -proot123 --default-character-set=utf8mb4
+
+
+Get-Content seed.sql -Encoding UTF8 | docker exec -i skillnest-db mysql -u root -proot123 --default-character-set=utf8mb4
+
+Get-Content crud.sql -Encoding UTF8 | docker exec -i skillnest-db mysql -u root -proot123 --default-character-set=utf8mb4
+
+Get-Content queries.sql -Encoding UTF8 | docker exec -i skillnest-db mysql -u root -proot123 --default-character-set=utf8mb4
+
+
+docker exec -it skillnest-db mysql -u root -p --default-character-set=utf8mb4
+
+## using describe and show 
+![alt text](/images/img6.png)
+![alt text](/images/img7.png)
+![alt text](/images/img8.png)
+![alt text](/images/img9.png)    
+
+## Bonus (Création d'une autre table apprenants)
+
+Diagramme ERD 
+![alt text](/images/bon.png)
+
+Les jointures 
+
+• INNER JOIN : seulement les correspondances.
+• LEFT JOIN : tout à gauche + correspondances à droite.
+• RIGHT JOIN : tout à droite + correspondances à gauche.
+• FULL JOIN : tout des deux côtés.
+• CROSS JOIN : toutes les combinaisons.
+• SELF JOIN : la table avec elle-même.
+
+![alt text](/images/toutes_les_jointures_sql_avec_code.png)
+![alt text](/images/inner.png)
+![alt text](/images/left.png)
+![alt text](/images/right.png)
+![alt text](/images/union.png)
+![alt text](/images/exclusif.png)
+![alt text](/images/fullExclusif.png)
+![alt text](/images/cross.png)
+
+
+
+1. Les jointures internes (classiques)
+• INNER JOIN 
+
+2. Les jointures externes (OUTER JOIN)
+
+Elles conservent toutes les lignes d'au moins une table, même sans correspondance :
+• LEFT (OUTER) JOIN 
+• RIGHT (OUTER) JOIN 
+• FULL (OUTER) JOIN
+
+3. Les jointures spéciales (moins courantes)
+
+• CROSS JOIN 
+• SELF JOIN
+
+![alt text](/images/img11.png)
+![alt text](/images/img12.png)
+![alt text](/images/img13.png)
+![alt text](/images/img14.png)
+![alt text](/images/img15.png)
+![alt text](/images/img16.png)
+![alt text](/images/img16.png)
+![alt text](/images/img17.png)
+![alt text](/images/img18.png)
+![alt text](/images/img19.png)
+![alt text](/images/img20.png)
