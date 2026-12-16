@@ -185,4 +185,19 @@ Diagramme ERD
 ![alt text](/images/bon.png)
 
 Les jointures 
+
+• INNER JOIN : seulement les correspondances.
+• LEFT JOIN : tout à gauche + correspondances à droite.
+• RIGHT JOIN : tout à droite + correspondances à gauche.
+• FULL JOIN : tout des deux côtés.
+• CROSS JOIN : toutes les combinaisons.
+• SELF JOIN : la table avec elle-même.
+
 ![alt text](/images/toutes_les_jointures_sql_avec_code.png)
+![alt text](/images/inner.png)
+![alt text](/images/left.png)
+![alt text](/images/right.png)
+![alt text](/images/union.png)
+![alt text](/images/exclusif.png)
+![alt text](/images/fullExclusif.png)
+![alt text](/images/cross.png)

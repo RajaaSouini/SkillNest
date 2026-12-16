@@ -89,3 +89,8 @@ UNION
 SELECT * FROM apprenants
 RIGHT JOIN inscription ON apprenants.id_apprenant = inscription.id_appr
 WHERE apprenants.id_apprenant IS NULL;
+
+--cross join 
+SELECT * FROM apprenants CROSS JOIN inscription;
+
+
