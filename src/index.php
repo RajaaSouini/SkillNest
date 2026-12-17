@@ -8,10 +8,18 @@ mysqli_set_charset($conn , "utf8mb4");
 // mysqli_query : envoie la requête SQL
 $result = mysqli_query($conn , "Select titre,formateur from courses");
 echo "<h1>Mes cours</h1>";
+
+echo "<table border='1'>";
+echo "<tr><th>Titre</th><th>Formateur</th></tr>";
 // prend un cours à chaque tour du while
-// htmlspecialchars : protège l'affichage contre les failles XSS
+
 while ($cours =  mysqli_fetch_assoc($result)){
-    echo "<p>" . htmlspecialchars($cours["titre"]) . "-" . htmlspecialchars($cours["formateur"]) . "</p>";
+    echo "<tr>";
+    echo "<td>" . $cours["titre"] . "</td>";
+    echo "<td>" . $cours["formateur"] . "</td>";
+    echo "</tr>";
 }
+
+echo "</table>";
 // mysqli_close : ferme la connexion
-mysqli_close($conn);
+mysqli_close($conn); 

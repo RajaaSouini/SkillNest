@@ -1,34 +1,41 @@
 use skillnest;
+-- Afficher les cours
 select * from courses;
+-- Afficher titre, formateur de la table cours
 select titre,formateur,prix from courses;
+--Afficher des collones de la table cours avec condition
 select titre,formateur,prix,statut from courses 
 where statut = 'publie';
 SELECT titre,formateur,prix from courses
 WHERE prix = 0;
+--double condition using and
 SELECT titre,langue,niveau from courses WHERE
 niveau = 'debutant' AND langue = 'fr';
-
+--using between
 SELECT titre,prix from courses where prix BETWEEN 100 and 300 ;
 
 SELECT titre,prix from courses where prix BETWEEN 100 and 300 
 and titre = 'C#';
-
+-- using or
 SELECT titre,langue from courses where langue = 'fr' or langue = 'en';
+-- using differente requettes avec like
 SELECT titre from courses where titre LIKE '%C';
 SELECT titre from courses where titre LIKE 'C%';
 SELECT titre from courses where titre LIKE '%a%';
+--using in 
 SELECT titre from courses where titre in ('Java','Figma');
+-- order by 
 SELECT titre,date_publication from courses 
 ORDER BY date_publication DESC;
 
 SELECT titre,note from courses
 ORDER BY note DESC LIMIT 5;
-
+-- distinct
 SELECT DISTINCT formateur from courses;
 UPDATE courses set note = null where categorie_id=2;
 SELECT titre,note from courses WHERE
 note is NULL;
-
+-- les fonctions d agregations
 SELECT COUNT(*) from courses WHERE statut = 'publie';
 SELECT ROUND(AVG(prix),2) as moyenne_total FROM courses ;
 SELECT SUM(prix) as prix_total from courses;
