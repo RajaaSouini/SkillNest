@@ -13,10 +13,15 @@ while ($appr =  mysqli_fetch_assoc($result)){
     echo "<tr>";
     echo "<td>" . $appr["nom_complet"] . "</td>";
     echo "<td>" . $appr["age"] . "</td>";
-    echo "<td><form method='post' action='supprimer.php'>
-            <button name='supprimer' value='" . $appr['id_apprenant'] . "'>Supprimer</button>
-            <button name='modifier' value='" . $appr['id_apprenant'] . "'>Modifier</button>
-          </form></td>";
+    echo "<td>
+            <form method='post' action='supprimer.php' style='display:inline'>
+                <button name='supprimer' value='" . $appr['id_apprenant'] . "'>Supprimer</button>
+            </form>
+            <form method='get' action='modifier.php' style='display:inline'>
+                <button name='id' value='" . $appr['id_apprenant'] . "'>Modifier</button>
+            </form>
+          </td>";
+    echo "</tr>";
 }
 
 echo "</table>";

@@ -1,21 +1,33 @@
 <?php 
-require __DIR__ .'/connexion.php';
+require __DIR__ . "/connexion.php";
 
-if($_SERVER['REQUEST_METHOD'] === '')
-$stmt = mysqli_prepare($conn , 'UPDATE apprenants set nom_complet= ? , age= ? where id = ?');
+if ($_SERVER['REQUEST_METHOD'] === "POST") {
+    $id = $_POST['id'];
+    $nom = $_POST['nom_complet'];
+    $age = $_POST['age'] === "" ? null : $_POST['age'];
 
+    $stmt = mysqli_prepare($conn, "UPDATE apprenants SET nom_complet = ?, age = ? WHERE id_apprenant = ?");
+    mysqli_stmt_bind_param($stmt, "sii", $nom, $age, $id);
+    mysqli_stmt_execute($stmt);
 
-
-?>
-
+    header("Location: index.php");
+    exit;
+}
+              
+$a = mysqli_execute_query($conn, "SELECT * FROM apprenants WHERE id_apprenant = ?", [$_GET['id']])
+        ->fetch_assoc();
+?>               
 <meta charset="utf-8">
 <h1>Modifier un apprenant</h1>
 <form method="post">
-    <label for="name">Entrer votre nom</label>
-    <input type="text" name="nom_complet" value="<?= $appr['nom_complet']?>">
-    <label for="age">Entrer votre age</label>
-    <input type="number" name="age" value="$appr[age]">
+    <input type="hidden" name="id" value="<?= $a['id_apprenant'] ?>">
 
-    <button type="submit">Ajouter apprenant</button>
+    <label for="name">Nom</label>
+    <input type="text" id="name" name="nom_complet" value="<?= htmlspecialchars($a['nom_complet']) ?>" required>
+
+    <label for="age">Âge</label>
+    <input type="number" id="age" name="age" value="<?= $a['age'] ?>">
+
+    <button type="submit">Enregistrer</button>
 </form>
-<a href="index.php">Revenir à la page d'accueil</a>
+<a href="index.php">Retour</a>
