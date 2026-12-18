@@ -14,7 +14,8 @@ while ($appr =  mysqli_fetch_assoc($result)){
     echo "<td>" . $appr["nom_complet"] . "</td>";
     echo "<td>" . $appr["age"] . "</td>";
     echo "<td><form method='post' action='supprimer.php'>
-            <button name='id' value='" . $appr['id_apprenant'] . "'>Supprimer</button>
+            <button name='supprimer' value='" . $appr['id_apprenant'] . "'>Supprimer</button>
+            <button name='modifier' value='" . $appr['id_apprenant'] . "'>Modifier</button>
           </form></td>";
 }
 

@@ -240,3 +240,69 @@ docker exec test-php docker-php-ext-install mysqli
 
 redemarrer php 
 docker restart test-php
+
+### Explication des commandes de ce brief 
+
+1. docker --version => affiche la version installe de docker 
+2. docker ps => liste les conteneurs actuellement en cours d'execution
+3. docker pull mysql:8.4 => docker pull sert à telecharger une image , mysql:8.4  le nom et la version de l'image 
+
+4. docker run --name skillnest-db -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 -v skillnest_data:/var/lib/mysql -d mysql:8.4 => 
+
+docker run => cree un nouveau conteneur à partir de la dernnière image ecrite en commande et le démarre
+ --name skillnest-db => donner un nom au conteneur pour l utiliser aux autre commandes
+-e MYSQL_ROOT_PASSWORD=root => choisi le mot de passe de l utilisateur 
+ -p 3306:3306 => relie le port 3306 du pc au port 3306 du conteneur 
+-v skillnest_data:/var/lib/mysql => range les données de mysql dans le volume skillnest_data pour ne pas les perdres 
+-d => lance le conteneur en arriere plan 
+mysql:8.4 => l'image utilisé 
+
+5. docker exec -it skillnest-db mysql -u root -p --default-character-set=utf8mb4 => on ouvre le client mysql qui se trouve dans le conteneur 
+docker exec => lance une commande à l'intérieur du conteneur qui tourne 
+-it => Mode interactif : vous pouvez taper et lire les réponses.
+mysql -u root -p => Ouvre le client mysql avec l'utilisateur root et demande le mot de passe.
+--default-character-set=utf8mb4 => Affiche correctement les accents (é, è, à…) et l'arabe.
+
+6. exit 
+sortir de mysql dans le terminal 
+
+7. Get-Content demo.sql -Encoding UTF8 | docker exec -i skillnest-db mysql -u root -proot --default-character-set=utf8mb4 => Commande de powershell
+
+Get-Content demo.sql -Encoding UTF8  => lire le fichier demo.sql et force l'encodage 
+| =>  envoie le contenu lu à la commande suivante.
+docker exec -i skillnest-db => exécute une action dans le conteneur en gardant l'entrée ouverte (-i)
+mysql -u root -proot  => connecte le client MySQL en root
+--default-character-set=utf8mb4 =>  assure la bonne gestion des caractères UTF-8 dans MySQL
+
+8. docker exec -i skillnest-db mysql -u root -proot --default-character-set=utf8mb4 < schema.sql => Commande de gitbash 
+
+< schema.sql => redirige le contenu de schema.sql comme entrée de la commande. (Attention : l'opérateur < ne fonctionne pas dans PowerShell, qui utilise Get-Content ... | vu précédemment).
+
+9. docker ps -a => voir tout les conteneurs meme arreter
+10. docker stop skillnest-db · docker start skillnest-db => arreter ou relancer le conteneur 
+
+### Explication sql 
+
+SELECT * FROM nomTable => affiché tout le tableau 
+select titre, formateur from nomTable => afficher juste les deux colonnes titre et formateur 
+select * from nomTable where id = 2 => chercher avec une condition 
+
+insert into table() values() => pour faire l insertion des données 
+
+create database nomDatabase => creer une database
+create table nomTable() => pour creer une table
+
+if not exists => on peut ajouter ça pour savoir s il n existe pas 
+drop => supprimer table ou database 
+
+alter table nomTable => faire une modification sur la table 
+
+... add column nom column .. => ajouter une colonne 
+... modify column => modifier colonne 
+... rename column => rennomer une collone 
+... drop column => supprimer column 
+... add constraint => ajouter contraintes à une colonnes 
+
+
+
+
