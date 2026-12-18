@@ -303,6 +303,27 @@ alter table nomTable => faire une modification sur la table
 ... drop column => supprimer column 
 ... add constraint => ajouter contraintes à une colonnes 
 
+### php documentation 
 
+1. mysqli et PDO sont deux façons de parler à une base de données MySQL depuis PHP
+
+a. Les bases de données supportées
+
+mysqli : MySQL et MariaDB uniquement.
+PDO : MySQL, PostgreSQL, SQLite, SQL Server, Oracle, etc.
+
+b. La syntaxe
+
+mysqli : deux styles possibles, procédural (mysqli_query($conn, ...), celui que tu utilises) ou objet ($conn->query(...)).
+PDO : style objet uniquement ($pdo->query(...)).
+
+c. Les requêtes préparées
+
+mysqli : uniquement avec ?, et il faut préciser le type de chaque valeur ("sii").
+PDO : avec ? ou avec des noms (:nom), et pas de types à préciser.
+
+2. constante en php : Deux méthodes
+define("SITE", "SkillNest");
+const TVA = 0.2; 
 
 

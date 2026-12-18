@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     header("Location: index.php");
     exit;
 }
-              
+
 $a = mysqli_execute_query($conn, "SELECT * FROM apprenants WHERE id_apprenant = ?", [$_GET['id']])
         ->fetch_assoc();
 ?>               
